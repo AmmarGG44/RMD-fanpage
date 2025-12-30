@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Madrid CF - Official Fan Page</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <script src="https://kit.fontawesome.com/f758339a2e.js" crossorigin="anonymous"></script>
+    
+<!-- ========== FIREBASE SDK v8 (COMPATIBLE VERSION) ========== -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+<script>
+  // ========== YOUR FIREBASE CONFIG ==========
+  const firebaseConfig = {
+    apiKey: "AIzaSyAqJUJJ9qKNvW2hzFC-3MEZkNkesjacP3g",
+    authDomain: "realmadrid-fanbase.firebaseapp.com",
+    projectId: "realmadrid-fanbase",
+    storageBucket: "realmadrid-fanbase.firebasestorage.app",
+    messagingSenderId: "236342899138",
+    appId: "1:236342899138:web:46bd62bc1563a4c332e65b",
+    measurementId: "G-8JV26JV77H"
+  };
+
+  // Initialize Firebase v8
+  if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+  }
+  
+  // Initialize Firestore
+  const db = firebase.firestore();
+  console.log("✅ Firebase v8 connected!");
+</script>
+<!-- ========== END FIREBASE ========== -->
+    
+</head>
+<body>
+    <div class="header-frame">
+        <div class="header-icons">
+            <a href="user.html" class="icon-link">
+                <i class="fa-solid fa-gear fa-2xl"></i>
+            </a>
+            <a href="home.html" class="icon-link">
+                <i class="fa-solid fa-house fa-2xl" style="color: #ffffff;"></i>
+            </a>
+            <a href="players.html" class="icon-link">
+                <i class="fa-solid fa-clipboard-user fa-2xl" style="color: #ffffff;"></i>
+            </a>
+            <a href="shopping.html" class="icon-link">
+                <i class="fa-solid fa-basket-shopping fa-2xl" style="color: #ffffff;"></i>
+            </a>
+        </div>
+        <h1>Real Madrid Store</h1>
+        <h2>Official Merchandise</h2>
+    </div>
+
+    <!-- Shopping Cart Section -->
+    <div class="cart-section">
+        <h3>Your Cart <span id="cart-count">(0)</span></h3>
+        <div class="cart-items" id="cart-items">
+            <p class="empty-cart">Your cart is empty</p>
+        </div>
+        <div class="cart-total">
+            <p>Total: €<span id="cart-total">0.00</span></p>
+            <button class="checkout-button">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <div class="products-section">
+        <h3>Official Jerseys</h3>
+        <div class="products-grid">
+            <div class="product-card" data-id="1" data-name="Home Jersey 2025/26" data-price="90.00" data-image="images/products/home-jersey.jpeg">
+                <img src="images/products/home-jersey.jpeg" alt="Home Jersey">
+                <div class="product-info">
+                    <h4>Home Jersey 2025/26</h4>
+                    <p class="product-price">€90.00</p>
+                    <button class="buy-button">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-id="2" data-name="Away Jersey 2025/26" data-price="90.00" data-image="images/products/away-jersey.jpeg">
+                <img src="images/products/away-jersey.jpeg" alt="Away Jersey">
+                <div class="product-info">
+                    <h4>Away Jersey 2025/26</h4>
+                    <p class="product-price">€90.00</p>
+                    <button class="buy-button">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-id="3" data-name="Third Jersey 2025/26" data-price="90.00" data-image="images/products/third-jersey.jpeg">
+                <img src="images/products/third-jersey.jpeg" alt="Third Jersey">
+                <div class="product-info">
+                    <h4>Third Jersey 2025/26</h4>
+                    <p class="product-price">€90.00</p>
+                    <button class="buy-button">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="products-section">
+        <h3>Player Jerseys</h3>
+        <div class="products-grid">
+            <div class="product-card" data-id="4" data-name="Mbappé #10 Jersey" data-price="110.00" data-image="images/products/mbappe-jersey.jpeg">
+                <img src="images/products/mbappe-jersey.jpeg" alt="Mbappé Jersey">
+                <div class="product-info">
+                    <h4>Mbappé #10 Jersey</h4>
+                    <p class="product-price">€110.00</p>
+                    <button class="buy-button">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-id="5" data-name="Bellingham #5 Jersey" data-price="110.00" data-image="images/products/bellingham-jersey.jpeg">
+                <img src="images/products/bellingham-jersey.jpeg" alt="Bellingham Jersey">
+                <div class="product-info">
+                    <h4>Bellingham #5 Jersey</h4>
+                    <p class="product-price">€110.00</p>
+                    <button class="buy-button">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-id="6" data-name="Vinicius Jr #7 Jersey" data-price="110.00" data-image="images/products/vini-jersey.jpeg">
+                <img src="images/products/vini-jersey.jpeg" alt="Vinicius Jersey">
+                <div class="product-info">
+                    <h4>Vinicius Jr #7 Jersey</h4>
+                    <p class="product-price">€110.00</p>
+                    <button class="buy-button">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="products-section">
+        <h3>Accessories</h3>
+        <div class="products-grid">
+            <div class="product-card" data-id="7" data-name="Official Scarf" data-price="25.00" data-image="images/products/scarf.jpeg">
+                <img src="images/products/scarf.jpeg" alt="Scarf">
+                <div class="product-info">
+                    <h4>Official Scarf</h4>
+                    <p class="product-price">€25.00</p>
+                    <button class="buy-button">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-id="8" data-name="Official Cap" data-price="30.00" data-image="images/products/cap.jpeg">
+                <img src="images/products/cap.jpeg" alt="Cap">
+                <div class="product-info">
+                    <h4>Official Cap</h4>
+                    <p class="product-price">€30.00</p>
+                    <button class="buy-button">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-id="9" data-name="Official Football" data-price="40.00" data-image="images/products/ball.jpeg">
+                <img src="images/products/ball.jpeg" alt="Football">
+                <div class="product-info">
+                    <h4>Official Football</h4>
+                    <p class="product-price">€40.00</p>
+                    <button class="buy-button">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Media Section -->
+    <div class="media">
+        <h3>Follow Us</h3>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/RealMadrid/" target="_blank" class="social-link">
+                <i class="fa-brands fa-facebook fa-2xl"></i>
+            </a>
+            <a href="https://www.instagram.com/realmadrid/?hl=en" target="_blank" class="social-link">
+                <i class="fa-brands fa-instagram fa-2xl"></i>
+            </a>
+            <a href="https://x.com/realmadrid/status/1912552973361688680?ref_src=twsrc%5Etfw" target="_blank" class="social-link">
+                <i class="fa-brands fa-x-twitter fa-2xl" style="color: #ffffff;"></i>
+            </a>
+            <a href="https://www.tiktok.com/@realmadrid?lang=en" target="_blank" class="social-link">
+                <i class="fa-brands fa-tiktok fa-2xl"></i>
+            </a>
+        </div>
+    </div>
+        <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

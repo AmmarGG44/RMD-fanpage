@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Madrid CF - User Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <script src="https://kit.fontawesome.com/f758339a2e.js" crossorigin="anonymous"></script>
+    
+<!-- ========== FIREBASE SDK v8 (COMPATIBLE VERSION) ========== -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+<script>
+  // ========== YOUR FIREBASE CONFIG ==========
+  const firebaseConfig = {
+    apiKey: "AIzaSyAqJUJJ9qKNvW2hzFC-3MEZkNkesjacP3g",
+    authDomain: "realmadrid-fanbase.firebaseapp.com",
+    projectId: "realmadrid-fanbase",
+    storageBucket: "realmadrid-fanbase.firebasestorage.app",
+    messagingSenderId: "236342899138",
+    appId: "1:236342899138:web:46bd62bc1563a4c332e65b",
+    measurementId: "G-8JV26JV77H"
+  };
+
+  // Initialize Firebase v8
+  if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+  }
+  
+  // Initialize Firestore
+  const db = firebase.firestore();
+  console.log("✅ Firebase v8 connected!");
+</script>
+<!-- ========== END FIREBASE ========== -->
+    
+</head>
+<body>
+    <div class="header-frame">
+        <div class="header-icons">
+            <a href="user.html" class="icon-link">
+                <i class="fa-solid fa-gear fa-2xl"></i>
+            </a>
+            <a href="home.html" class="icon-link">
+                <i class="fa-solid fa-house fa-2xl"></i>
+            </a>
+            <a href="players.html" class="icon-link">
+                <i class="fa-solid fa-clipboard-user fa-2xl"></i>
+            </a>
+            <a href="shopping.html" class="icon-link">
+                <i class="fa-solid fa-basket-shopping fa-2xl"></i>
+            </a>
+        </div>
+        <h1>Real Madrid CF</h1>
+        <h2>User Login</h2>
+    </div>
+
+    <div class="user-form">
+        <h3>Login to Your Account</h3>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+
+            <div class="form-group">
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="rememberMe" name="remember">
+                        <label for="rememberMe">Remember me</label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit">Login</button>
+            
+            <p style="text-align: center; margin-top: 20px; color: #ccc;">
+                Don't have an account? 
+                <a href="#" id="showSignup" style="color: gold; text-decoration: none;">Sign up here</a>
+            </p>
+        </form>
+        
+        <!-- Signup Form (Hidden by default) -->
+        <form id="signupForm" style="display: none;">
+            <div class="form-group">
+                <label for="signupUsername">Username:</label>
+                <input type="text" id="signupUsername" name="username" placeholder="Choose a username">
+            </div>
+            
+            <div class="form-group">
+                <label for="signupEmail">Email:</label>
+                <input type="email" id="signupEmail" name="email" placeholder="Enter your email">
+            </div>
+
+            <div class="form-group">
+                <label for="signupPassword">Password:</label>
+                <input type="password" id="signupPassword" name="password" placeholder="Choose a password">
+            </div>
+
+            <div class="form-group">
+                <label>Gender:</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="male" name="gender" value="male">
+                        <label for="male">Male</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="female" name="gender" value="female">
+                        <label for="female">Female</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Age:</label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="under18" name="age" value="under18">
+                        <label for="under18">Under 18</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="age18-30" name="age" value="18-30">
+                        <label for="age18-30">18-30</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="age30plus" name="age" value="30plus">
+                        <label for="age30plus">Above 30</label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" id="signupButton">Sign Up</button>
+            
+            <p style="text-align: center; margin-top: 20px; color: #ccc;">
+                Already have an account? 
+                <a href="#" id="showLogin" style="color: gold; text-decoration: none;">Login here</a>
+            </p>
+        </form>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

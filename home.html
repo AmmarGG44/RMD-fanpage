@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Madrid CF - Official Fan Page</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <script src="https://kit.fontawesome.com/f758339a2e.js" crossorigin="anonymous"></script>
+    
+    <!-- ========== FIREBASE SDK v8 (COMPATIBLE VERSION) ========== -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+<script>
+  // ========== YOUR FIREBASE CONFIG ==========
+  const firebaseConfig = {
+    apiKey: "AIzaSyAqJUJJ9qKNvW2hzFC-3MEZkNkesjacP3g",
+    authDomain: "realmadrid-fanbase.firebaseapp.com",
+    projectId: "realmadrid-fanbase",
+    storageBucket: "realmadrid-fanbase.firebasestorage.app",
+    messagingSenderId: "236342899138",
+    appId: "1:236342899138:web:46bd62bc1563a4c332e65b",
+    measurementId: "G-8JV26JV77H"
+  };
+
+  // Initialize Firebase v8
+  if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+  }
+  
+  // Initialize Firestore
+  const db = firebase.firestore();
+  console.log("✅ Firebase v8 connected!");
+</script>
+<!-- ========== END FIREBASE ========== -->
+    
+</head>
+<body>
+    <div class="header-frame">
+        <div class="header-icons">
+            <a href="user.html" class="icon-link">
+                <i class="fa-solid fa-gear fa-2xl"></i>
+            </a>
+            <a href="home.html" class="icon-link">
+                <i class="fa-solid fa-house fa-2xl"></i>
+            </a>
+            <a href="players.html" class="icon-link">
+                <i class="fa-solid fa-clipboard-user fa-2xl"></i>
+            </a>
+            <a href="shopping.html" class="icon-link">
+                <i class="fa-solid fa-basket-shopping fa-2xl"></i>
+            </a>
+        </div>
+        <h1>Real Madrid CF</h1>
+        <h2>Official Fan Page</h2>
+    </div>
+
+    <!-- New History Section -->
+    <div class="history-frame">
+        <div class="history-text">
+            <h3>Real Madrid History</h3>
+            <p>Real Madrid Club de Fútbol, commonly referred to as Real Madrid, is a Spanish professional association football club based in Madrid. The club competes in La Liga, the top tier of Spanish football.</p>
+            <p>Founded in 1902 as Madrid Football Club, the club has traditionally worn a white home kit. The honorific title 'Real' is Spanish for "Royal" and was bestowed by Alfonso XIII in 1920. Real Madrid have played their home matches in the 78,297-capacity Santiago Bernabéu since 1947. Unlike most European sporting clubs, Real Madrid's members have owned and operated the club throughout its history.</p>
+            <p>The club is one of the most widely supported in the world and the most followed sports club across social media. It was estimated to be worth $6.6 billion in 2024, making it the world's most valuable football club. In 2024, it became the first football club to make €1 billion ($1.08bn) in revenue. The Madrid anthem is the "Hala Madrid y nada más".</p>
+            <p>Real Madrid is one of the most successful football clubs in the world and the most decorated club in Europe. In domestic football, the club has won 71 trophies; a record 36 La Liga titles, 20 Copa del Rey, 13 Supercopa de España, a Copa Eva Duarte and a Copa de la Liga. In International football, Real Madrid have won a record 35 trophies: a record 15 European Cup/UEFA Champions League titles, a record six UEFA Super Cups, two UEFA Cups, a joint-record two Latin Cups, a record one Iberoamerican Cup, and a record nine world championships.</p>
+        </div>
+        <div class="history-image">
+            <img src="images/rmd.jpeg" alt="Real Madrid History">
+        </div>
+    </div>
+
+    <div class="stadium-frame">
+        <div class="stadium-text">
+            <h3>Bernabéu (stadium)</h3>
+            <p>Santiago Bernabéu is a retractable roof football stadium in Madrid, Spain. With a seating capacity of 83,186 following its extensive renovation completed in late 2024, the stadium has the second-largest seating capacity for a football stadium in Spain. It has been the home stadium of Real Madrid since its completion in 1947.</p>
+            <p>Named after footballer and Real Madrid's legendary president Santiago Bernabéu (1895-1978), the stadium is one of the world's most famous football venues. It has hosted the final of the European Cup/UEFA Champions League on four occasions: in 1957, 1969, 1980 and 2010. The stadium also hosted the second leg of the 2018 Copa Libertadores Finals, making Santiago Bernabéu the only stadium to host finals of both competitions.</p>
+        </div>
+        <div class="stadium-image">
+            <img src="images/rmd-stad.jpg" alt="Santiago Bernabéu Stadium">
+        </div>
+    </div>
+
+    <!-- Upcoming Match Section - SINGLE CORRECTED VERSION -->
+    <div class="upcoming-match">
+        <h3>Next Match</h3>
+        <div class="match-details">
+            <div class="teams">
+                <div class="team home-team">
+                    <img src="images/real_madrid.png" alt="Real Madrid">
+                    <span>Real Madrid</span>
+                </div>
+                <div class="vs">VS</div>
+                <div class="team away-team">
+                    <img src="images/real_betis.png" alt="Real Betis" id="opponent-logo">
+                    <span id="opponent-name">Real Betis</span>
+                </div>
+            </div>
+            <div class="match-info">
+                <p><strong>Competition:</strong> <span id="match-competition">La Liga</span></p>
+                <p><strong>Date:</strong> <span id="match-date">January 4, 2026</span></p>
+                <p><strong>Time:</strong> <span id="match-time">5:15 PM</span></p>
+                <p><strong>Venue:</strong> <span id="match-venue">Santiago Bernabéu</span></p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="trophies">
+        <h3>Trophies Won</h3>
+        <table>
+            <tr>
+                <th>La Liga</th>
+                <th>Champions League</th>
+                <th>Copa del Rey</th>
+                <th>FIFA Club World Cup</th>
+            </tr>
+            <tr class="trophy-images">
+                <td><img src="images/la_liga.png" alt="La Liga Trophy"></td>
+                <td><img src="images/champions_league.jpeg" alt="Champions League Trophy"></td>
+                <td><img src="images/copa_del_rey.png" alt="Copa del Rey Trophy"></td>
+                <td><img src="images/fifa_club_world_cup.png" alt="FIFA Club World Cup Trophy"></td>
+            </tr>
+            <tr>
+                <td>36</td>
+                <td>15</td>
+                <td>20</td>
+                <td>5</td>
+            </tr>
+        </table>
+    </div>
+        <!-- Media Section -->
+    <div class="media">
+        <h3>Follow Us</h3>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/RealMadrid/" target="_blank" class="social-link">
+                <i class="fa-brands fa-facebook fa-2xl"></i>
+            </a>
+            <a href="https://www.instagram.com/realmadrid/?hl=en" target="_blank" class="social-link">
+                <i class="fa-brands fa-instagram fa-2xl"></i>
+            </a>
+            <a href="https://x.com/realmadrid/status/1912552973361688680?ref_src=twsrc%5Etfw" target="_blank" class="social-link">
+                <i class="fa-brands fa-x-twitter fa-2xl" style="color: #ffffff;"></i>
+            </a>
+            <a href="https://www.tiktok.com/@realmadrid?lang=en" target="_blank" class="social-link">
+                <i class="fa-brands fa-tiktok fa-2xl"></i>
+            </a>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
